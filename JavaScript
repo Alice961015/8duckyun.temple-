@@ -1,0 +1,27 @@
+const fortunes = [
+    "(大吉) 恭喜你，願望將會實現！",
+    "(中吉) 你的願望會在不久的將來實現，請耐心等待。",
+    "(小吉) 願望實現的道路上會有些挑戰，但你會克服。",
+    "(末吉) 雖然願望有可能實現，但也需要付出更多努力。",
+    "(小凶) 此願望看似難以實現，請重新考慮是否值得努力。"
+];
+
+function drawFortune() {
+    const wish = document.getElementById("wish").value;
+
+    if (wish === "") {
+        alert("請先輸入願望！");
+        return;
+    }
+
+    // 顯示抽籤中效果
+    document.getElementById("result").innerHTML = "抽籤中...";
+   
+    setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * fortunes.length);
+        const result = fortunes[randomIndex];
+
+        document.getElementById("result").innerHTML =
+            `你的願望：「${wish}」<br>抽籤結果：${result}`;
+    }, 1000);
+}
